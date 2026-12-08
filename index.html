@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FA23-BSE-064 | CI/CD Pipeline Assignment</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --accent: #0d9488;
+      --accent-dark: #0f766e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, var(--bg), #134e4a);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    main {
+      background: var(--card);
+      width: 100%;
+      max-width: 560px;
+      border-radius: 14px;
+      padding: 32px 36px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      background: #ccfbf1;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    h1 { margin: 14px 0 4px; font-size: 28px; }
+    .roll { margin: 0 0 22px; color: var(--muted); font-size: 16px; }
+    .roll strong { color: var(--ink); }
+    section { border-top: 1px solid #e2e8f0; padding-top: 18px; margin-top: 18px; }
+    h2 { font-size: 16px; margin: 0 0 10px; }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-dark); }
+    .row { display: flex; gap: 10px; }
+    input[type="text"] {
+      flex: 1;
+      padding: 10px 12px;
+      font-size: 15px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+    .result {
+      min-height: 22px;
+      margin-top: 12px;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+    footer { margin-top: 24px; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="tag">Cloud Computing &middot; Lab Assignment 3</span>
+    <h1 id="heading">Muhammad Asim Virk</h1>
+    <p class="roll">Roll Number: <strong id="roll-number">FA23-BSE-064</strong></p>
+
+    <section>
+      <h2>Say hello</h2>
+      <button id="greet-btn" type="button">Show Message</button>
+      <p id="greet-message" class="result"></p>
+    </section>
+
+    <section>
+      <h2>Type something</h2>
+      <form id="text-form" class="row">
+        <input id="text-input" type="text" placeholder="Enter some text" aria-label="Text to display">
+        <button id="submit-btn" type="submit">Submit</button>
+      </form>
+      <p id="text-output" class="result"></p>
+    </section>
+
+    <footer>Served by nginx in Docker &middot; tested with Selenium &middot; deployed by Jenkins</footer>
+  </main>
+
+  <script>
+    document.getElementById("greet-btn").addEventListener("click", function () {
+      document.getElementById("greet-message").textContent =
+        "Hello from Muhammad Asim Virk (FA23-BSE-064)! The CI/CD pipeline works.";
+    });
+
+    document.getElementById("text-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var value = document.getElementById("text-input").value.trim();
+      document.getElementById("text-output").textContent =
+        value ? "You entered: " + value : "Please enter some text first.";
+    });
+  </script>
+</body>
+</html>
